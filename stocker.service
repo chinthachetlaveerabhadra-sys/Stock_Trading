@@ -1,0 +1,14 @@
+# /etc/systemd/system/stocker.service
+[Unit]
+Description=Stocker Flask app
+After=network.target
+
+[Service]
+User=stocker
+WorkingDirectory=/opt/stocker
+Environment=SNS_TOPIC_ARN=arn:aws:sns:ap-south-1:123456789012:stocker-notifications
+ExecStart=/opt/stocker/venv/bin/gunicorn -w 2 -b 127.0.0.1:8000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
